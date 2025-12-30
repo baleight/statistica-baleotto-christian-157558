@@ -1,0 +1,192 @@
+/* Stile generale */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    padding: 0;
+	 font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body {
+    font-size: 16px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #E74C3C;
+    padding: 10px 20px;
+    color: white;
+    text-align: center;
+	   height:60px;
+}
+
+main {
+    padding: 20px;
+}
+
+h1, h3 {
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #666;
+}
+
+h1, h3.title {
+    color: white;
+}
+
+/* Container generale */
+.container {
+    max-width: 100%;
+    margin: 0 auto 20px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Stile del pulsante toggle */
+button.toggleButton, button.expandButton {
+  font-family: "PT Serif", 'Times New Roman', Times, serif;
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #f0f0f0;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;  /* Centra il testo */
+    font-weight: bold;
+    font-size: 30px;
+    font-weight: bold;
+    position: relative; /* Permette di posizionare la freccia */
+}
+
+/* Stile per la freccia */
+button.toggleButton::after {
+    content: '🔻';
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+    position: absolute;
+    right: 20px; /* Posiziona la freccia a destra */
+}
+
+/* Ruota la freccia quando il pulsante è attivo */
+button.toggleButton.active::after {
+    transform: rotate(180deg);
+}
+
+
+
+button.toggleButton:hover, button.expandButton:hover {
+    background-color: #e0e0e0;
+    border-color: #bbb;
+}
+
+/* Per mettere i bottoni sulla stessa linea */
+.button-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* Contenuto nascosto con transizione */
+.content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-in-out;
+}
+
+.content.show {
+    max-height: 500px; /* Adattabile */
+}
+
+.content.expanded {
+    max-height: 100vh;
+    height: auto;
+    overflow: hidden; /* Consente l'espansione del contenuto */
+}
+
+.content iframe {
+    height: 80vh;
+    width: 100%;
+}
+
+/* Stile responsive */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h3 {
+        font-size: 1rem;
+    }
+
+    button.toggleButton {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 12px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        font-size: 0.9rem;
+    }
+
+    button.toggleButton {
+        font-size: 0.8rem;
+    }
+}
+
+/* Footer */
+footer {
+    background-color: #E74C3C;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+footer .social-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+footer .social-links a:hover {
+    text-decoration: underline;
+}
+
+/* Nasconde tutti i button-container quando uno è espanso */
+.hidden-main .container .button-container {
+    display: none;
+}
